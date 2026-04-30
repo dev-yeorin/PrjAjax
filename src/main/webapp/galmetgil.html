@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+	ul {
+		border: 1px solid blue;
+		border-radius: 10px;
+		margin: 10px;
+	}
+</style>
+</head>
+<body>
+	<h2>부산 갈맷길 서비스</h2>
+	보고 싶은 페이지 <input type="number" id="page" value="1" />
+	<button>Get Data</button>
+	<div id="output"></div>
+	
+	<script>
+	const pageEl   = document.querySelector('#page')
+	const btnEl    = document.querySelector('button')
+	const outputEl = document.querySelector('#output')
+	
+	btnEl.addEventListener("click", function(){
+		//alert('ok')
+		// 서버에서 가져온다: get 방식
+		let url = 'http://apis.data.go.kr/6260000/fbusangmgtourinfo/getgmgtourinfo'
+		url    += '?ServiceKey=19dd0f12ae86a03bd22e3b6a827a76751a5009f7f4b145fb95728e3587bee23f'
+		url    += '&numOfRows=10'
+		url    += '&pageNo=1'
+		url    += '&resultType=json'
+		fetch(url)
+		.then( response => response.json())
+		.then( json	    => {
+			console.log(json)
+			
+			//outputEl.innerHTML = JSON.stringify( json )
+			let itemList    = json.response.body.items.item
+			let totalCount  = json.response.body.totalCount
+		    let numOfRows   = json.response.body.numOfRows
+		    let maxPage		= Math.ceil(totalCount / numOfRows)	
+		    pageEl.max 		= maxPage
+			console.log(itemList)
+			
+			dataDisplay(itemList)
+			
+		})
+		.catch( error => console.log( error ))
+	})
+	
+	function dataDisplay( itemList ) {
+		
+		let html = ''
+		itemList.forEach( function(item, i) {
+			html += `
+				<ul>
+				<li>일련번호: ${item.uc_seq}</li>
+				<li>제목: ${item.title}</li>
+				<li>장소: ${item.place}</li>
+				<li>이름: ${item.name}</li>
+				<li>경도: ${item.lng}</li>
+				<li>위도: ${item.lat}</li>
+				<li>소개글: ${item.itemcntnts}</li>
+				<li>코스: ${item.course}</li>
+				<li>구간: ${item.gugan}</li>
+				<li>종료: ${item.cate1_nm}</li>
+				<li>썸네일: ${item.main_img_t}</li>
+				<li><img src="https://www.visitbusan.net/${item.main_img_t}"></li>
+				<li>메인이미지: ${item.main_img_n}</li>
+				<li><img src="https://www.visitbusan.net/${item.main_img_n}"></li>
+				</ul>
+			`
+		})
+
+		outputEl.innerHTML = html
+	}
+	
+	
+	
+	</script>
+</body>
+</html>

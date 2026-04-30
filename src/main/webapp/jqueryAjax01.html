@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+</style>
+<script src="https://code.jquery.com/jquery.min.js"></script>
+<script>
+$(function() {
+	 $('button').on('click', function() {
+		 //alert('ok')
+		 let loc = '/data/data.html'
+		 /*
+		 $.ajax({
+			 url  : loc,
+			 // data : {name: '강호동', age: 34} // server 에 넘겨 줄 data
+			 success : function(result){
+				 // alert(result)
+				 $('output').html(result)
+				error: function(xhr){
+					alert(xhr.status + ':'  xhr.textStatus)
+				}				 
+				 
+			 }
+		 })
+		 */
+				 // 2. 새로운 $.ajax()
+				 $.ajax({
+					 url: loc,
+					 data : {name: '손흥민'}
+				 })
+				 .done(function(result){
+					 // alert(result)
+					 $('#output').html(result)
+				 })
+				 .fail(function(error){
+					 console.log(error)
+				 })
+	 })
+})
+</script>
+</head>
+<body>
+	<h2>JQuery Ajax 01</h2>
+	<button>Get Data</button>
+	<div id="output"></div>
+</body>
+</html>
