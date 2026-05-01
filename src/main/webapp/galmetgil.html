@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <title>Insert title here</title>
 <style>
+ * {
+	margin : 10px;
+	box-sizing: border-box;
+	width : 90%; 
+ }
 	ul {
 		border: 1px solid blue;
 		border-radius: 10px;
@@ -27,7 +32,7 @@
 		// 서버에서 가져온다: get 방식
 		let url = 'http://apis.data.go.kr/6260000/fbusangmgtourinfo/getgmgtourinfo'
 		url    += '?ServiceKey=19dd0f12ae86a03bd22e3b6a827a76751a5009f7f4b145fb95728e3587bee23f'
-		url    += '&numOfRows=10'
+		url    += '&numOfRows=10'			// 한 페이지에 몇 개의 자료를 조회
 		url    += '&pageNo=1'
 		url    += '&resultType=json'
 		fetch(url)
